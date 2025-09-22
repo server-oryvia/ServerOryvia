@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Buat Akun Baru - Server 24 Jam</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #283e51, #485563);
+    color: #eee;
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh; margin: 0;
+  }
+  .container {
+    background: rgba(0,0,0,0.7);
+    padding: 2rem 3rem;
+    border-radius: 12px;
+    width: 350px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  }
+  h1 {
+    text-align: center; margin-bottom: 1.5rem; font-weight: 700;
+  }
+  label {
+    display: block; margin-bottom: 0.3rem; font-weight: 600;
+  }
+  input {
+    width: 100%; padding: 0.7rem; margin-bottom: 1rem;
+    border-radius: 8px; border: none; font-size: 1rem;
+  }
+  button {
+    width: 100%; padding: 0.8rem;
+    background: #4caf50; border: none; border-radius: 8px;
+    font-weight: 700; font-size: 1.1rem; cursor: pointer;
+    color: white; transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #3a8d40;
+  }
+  .links {
+    margin-top: 1rem; text-align: center;
+  }
+  .links a {
+    color: #a8d5a2; text-decoration: none; font-weight: 600;
+  }
+  .links a:hover {
+    text-decoration: underline;
+  }
+  .error {
+    background: #ff4c4c; padding: 0.5rem; border-radius: 8px;
+    margin-bottom: 1rem; text-align: center; font-weight: 600;
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="Form Buat Akun Baru">
+    <h1>Buat Akun Baru</h1>
+    <div id="error" class="error"></div>
+    <form id="registerForm" novalidate>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="email@example.com" required autocomplete="username" />
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Password minimal 6 karakter" required autocomplete="new-password" />
+      <label for="confirmPassword">Konfirmasi Password</label>
+      <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Konfirmasi Password" required autocomplete="new-password" />
+      <button type="submit">Daftar Sekarang</button>
+    </form>
+    <div class="links">
+      <a href="index.html">Sudah punya akun? Login</a>
+    </div>
+  </div>
+
+<script>
+  const registerForm = document.getElementById('registerForm');
+  const errorDiv = document.getElementById('error');
+
+  registerForm.addEventListener('submit', e => {
+    e.preventDefault();
+    errorDiv.style.display = 'none';
+
+    const email = registerForm.email.value.trim().toLowerCase();
+    const password = registerForm.password.value;
+    const confirmPassword = registerForm.confirmPassword.value;
+
+    if (!email || !password || !confirmPassword) {
+      showError('Semua field harus diisi.');
+      return;
+    }
+    if (!validateEmail(email)) {
+      showError('Format email tidak valid.');
+      return;
+    }
+    if (password.length < 6) {
+      showError('Password minimal 6 karakter.');
+      return;
+    }
+    if (password !== confirmPassword) {
+      showError('Password dan konfirmasi tidak cocok.');
+      return;
+    }
+
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+    if (users.find(u => u.email === email)) {
+      showError('Email sudah terdaftar.');
+      return;
+    }
+
+    users.push({ email, password, role: 'user' });
+    localStorage.setItem('users', JSON.stringify(users));
+
+    alert('Registrasi berhasil! Silakan login.');
+    window.location.href = 'index.html';
+  });
+
+  function showError(msg) {
+    errorDiv.textContent = msg;
+    errorDiv.style.display = 'block';
+  }
+
+  function validateEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+</script>
+</body>
+  </html>
