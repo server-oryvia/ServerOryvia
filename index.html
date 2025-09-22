@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login - Server 24 Jam</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    margin: 0; min-height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    color: #fff;
+  }
+  .container {
+    background: rgba(0,0,0,0.75);
+    padding: 2rem 3rem;
+    border-radius: 15px;
+    width: 350px;
+    box-shadow: 0 0 20px #000;
+  }
+  h1 {
+    text-align: center; margin-bottom: 1.5rem;
+    font-weight: 700;
+  }
+  label {
+    display: block; margin-bottom: 0.3rem;
+  }
+  input {
+    width: 100%; padding: 0.7rem; margin-bottom: 1rem;
+    border-radius: 8px; border: none; font-size: 1rem;
+  }
+  button {
+    width: 100%; padding: 0.8rem;
+    background: #4caf50; border: none; border-radius: 8px;
+    font-weight: 700; font-size: 1.1rem; cursor: pointer;
+    transition: background 0.3s ease;
+    color: white;
+  }
+  button:hover {
+    background: #3a8d40;
+  }
+  .links {
+    margin-top: 1rem; text-align: center;
+  }
+  .links a {
+    color: #a8d5a2; text-decoration: none; margin: 0 0.5rem;
+    font-weight: 600;
+  }
+  .links a:hover {
+    text-decoration: underline;
+  }
+  .error {
+    background: #ff4c4c; padding: 0.5rem; border-radius: 8px;
+    margin-bottom: 1rem; text-align: center; font-weight: 600;
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="Form Login Server 24 Jam">
+    <h1>Login Server 24 Jam</h1>
+    <div id="error" class="error"></div>
+    <form id="loginForm" novalidate>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="email@example.com" required autocomplete="username" />
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Password" required autocomplete="current-password" />
+      <button type="submit">Login Sekarang</button>
+    </form>
+    <div class="links">
+      <a href="password.html">Lupa Password?</a> |
+      <a href="register.html">Buat Akun Baru</a>
+    </div>
+  </div>
+
+<script>
+  // Default admin user
+  const defaultAdmin = { email: 'admin01@example.com', password: 'Angsana2', role: 'admin' };
+  if (!localStorage.getItem('users')) {
+    localStorage.setItem('users', JSON.stringify([defaultAdmin]));
+  }
+
+  const loginForm = document.getElementById('loginForm');
+  const errorDiv = document.getElementById('error');
+
+  loginForm.addEventListener('submit', e => {
+    e.preventDefault();
+    errorDiv.style.display = 'none';
+    const email = loginForm.email.value.trim().toLowerCase();
+    const password = loginForm.password.value;
+
+    if (!email || !password) {
+      showError('Email dan password harus diisi.');
+      return;
+    }
+
+    const users = JSON.parse(localStorage.getItem('users')) || [];
+    const user = users.find(u => u.email === email);
+    if (!user) {
+      showError('Email tidak terdaftar.');
+      return;
+    }
+    if (user.password !== password) {
+      showError('Password salah.');
+      return;
+    }
+
+    localStorage.setItem('currentUser ', JSON.stringify(user));
+    if (user.role === 'admin') {
+      window.location.href = 'indexberandaadmin.html';
+    } else {
+      window.location.href = 'indexberanda.html';
+    }
+  });
+
+  function showError(msg) {
+    errorDiv.textContent = msg;
+    errorDiv.style.display = 'block';
+  }
+</script>
+</body>
+</html>
